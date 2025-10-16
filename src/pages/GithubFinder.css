@@ -1,0 +1,213 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #f8fafc;
+  margin: 0;
+  padding: 0;
+  color: #1e293b;
+}
+
+h2 {
+  font-weight: 600;
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+  color: #1e293b;
+}
+
+.error {
+  color: #d93025;
+  font-weight: 600;
+  margin-top: 0.5rem;
+}
+
+.github-card button {
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.github-card button:hover {
+  background-color: #2563eb;
+  transform: translateY(-2px);
+}
+
+.recent-repos li {
+  border-radius: 12px;
+  transition: background 0.2s, transform 0.2s;
+}
+
+/* Base styles */
+.github-container {
+  padding: 20px;
+  margin-top: 20px;
+  text-align: center;
+}
+
+.github-card {
+  background: #f8fafc;
+  border-radius: 12px;
+  padding: 20px;
+  width: 100%;
+  max-width: 400px; /* cap the width */
+  margin: 0 auto;
+  box-sizing: border-box;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.github-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+
+.github-card img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #e2e8f0;
+  margin-bottom: 15px;
+}
+
+.github-card h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: #1e293b;
+}
+
+.github-card .stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.github-card .stat-value {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #1e293b;
+}
+
+.github-card button {
+  width: 100%;
+  max-width: 200px;
+  padding: 10px;
+  border-radius: 10px;
+}
+
+/* Recent repos */
+.recent-repos ul {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  padding: 0;
+  list-style: none;
+}
+
+.recent-repos li a {
+  display: block;
+  padding: 10px;
+  background: #f1f5f9;
+  border-radius: 10px;
+  color: #3b82f6;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.recent-repos li a:hover {
+  background: #e0e7ff;
+}
+/* ==================== Search Bar ==================== */
+.search-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+/* Input */
+.search-bar input {
+  flex: 1 1 200px;
+  max-width: 100%;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+}
+
+.search-bar input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 8px rgba(59, 130, 246, 0.3);
+}
+
+/* Button */
+.search-bar button {
+  flex: 0 0 auto;
+  padding: 12px 20px;
+  border-radius: 12px;
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.search-bar button:hover {
+  background-color: #2563eb;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+/* Mobile responsiveness */
+@media (max-width: 480px) {
+
+   .search-bar input,
+  .search-bar button {
+    width: 100%;
+    border-radius: 12px !important; /* add !important */
+    box-sizing: border-box;
+  }
+
+  .search-bar button {
+    margin-top: 0; /* space controlled by gap */
+  }
+
+  .github-card {
+    padding: 15px;
+  }
+
+  .github-card img {
+    width: 70px;
+    height: 70px;
+  }
+
+  .github-card .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .github-card h3 {
+    font-size: 0.95rem;
+  }
+
+  .github-card .stat-value {
+    font-size: 1rem;
+  }
+
+  .recent-repos li a {
+    font-size: 0.9rem;
+  }
+}

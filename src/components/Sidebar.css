@@ -1,0 +1,109 @@
+/* ==================== Sidebar Styling (Quick Stats Style) ==================== */
+.sidebar {
+  width: 220px;
+  min-width: 220px;
+  height: 100vh;
+  background-color: #000000;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  border-right: 1px solid #e2e8f0;
+  box-shadow: 2px 0 10px rgba(0,0,0,0.05);
+  border-radius: 0 12px 12px 0;
+  transition: transform 0.3s ease;
+  z-index: 1000;
+}
+
+.sidebar h2 {
+  margin-bottom: 30px;
+  font-size: 1.5rem;
+  color: #3b82f6;
+  text-align: center;
+  font-weight: 600;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.sidebar a {
+  color: #ffffff;
+  text-decoration: none;
+  padding: 12px 15px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+  font-weight: 500;
+  border: 1px solid transparent;
+}
+
+.sidebar a:hover {
+  background-color: #3b82f6;
+  color: white;
+  border-color: #2563eb;
+}
+
+/* ==================== Layout ==================== */
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+  background-color: #f8fafc;
+}
+
+.content {
+  margin-left: 220px;
+  padding: 2.5rem;
+  flex: 1;
+  box-sizing: border-box;
+  background-color: #f8fafc;
+}
+
+/* ==================== Responsive: collapse sidebar on small screens ==================== */
+@media (max-width: 768px) {
+  .sidebar {
+    width: 220px; 
+    transform: translateX(-100%);
+    border-radius: 0;
+  }
+
+  .sidebar.active {
+    transform: translateX(0);
+  }
+
+  .sidebar nav{
+    margin-left: 10px;
+    margin-top: 10px;
+  }
+
+  .sidebar h2 {
+    display: none;
+  }
+
+  .content {
+    margin-left: 0;
+    padding: 1.5rem;
+  }
+
+  /* Toggle button */
+  .sidebar-toggle {
+    display: block;
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    background: #e6e7e9;
+    color: rgb(0, 0, 0);
+    border: none;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-weight: bolder;
+    cursor: pointer;
+    z-index: 1001;
+  }
+}
